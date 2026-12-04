@@ -15,6 +15,8 @@ def home():
 def login():
     if request.method=='POST':
         try:
+            connection.ping(reconnect=True, attempts=3, delay=2)
+            cursor = connection.cursor(dictionary=True, buffered=True)
             username = request.form["username"]
             password = request.form["password"]
             sql = "SELECT * FROM admin WHERE username=%s"
